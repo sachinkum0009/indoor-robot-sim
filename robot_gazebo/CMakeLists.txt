@@ -46,6 +46,11 @@ target_link_libraries(demo_node demo_lib)
 install(TARGETS demo_node
   DESTINATION lib/${PROJECT_NAME})
 
+install(
+  DIRECTORY launch worlds
+  DESTINATION share/${PROJECT_NAME}
+)
+
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)
   # the following line skips the linter which checks for copyrights
