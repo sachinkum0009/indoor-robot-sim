@@ -12,6 +12,10 @@ public:
   DemoLib();
 
   virtual ~DemoLib();
+
+  /// @brief this function does something
+  /// @param a: int
+  void doSomething(int a);
 };
 
 }  // namespace robot_gazebo
