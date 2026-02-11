@@ -6,21 +6,9 @@ from launch.actions import (
     AppendEnvironmentVariable,
     DeclareLaunchArgument,
     IncludeLaunchDescription,
-    OpaqueFunction,
-    RegisterEventHandler,
 )
-from launch.conditions import IfCondition, UnlessCondition
-from launch.event_handlers import OnProcessExit
 from launch.launch_description_sources import PythonLaunchDescriptionSource
-from launch.substitutions import (
-    Command,
-    FindExecutable,
-    LaunchConfiguration,
-    PathJoinSubstitution,
-    IfElseSubstitution,
-)
-from launch_ros.actions import Node
-from launch_ros.substitutions import FindPackageShare
+from launch.substitutions import LaunchConfiguration
 
 
 def generate_launch_description():
@@ -43,16 +31,19 @@ def generate_launch_description():
     )
     spawn_turtlebot_cmd = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
-            os.path.join(launch_file_dir, "spawn_turtlebot3.launch.py")
+            os.path.join(launch_file_dir, 'spawn_turtlebot3.launch.py')
         ),
-        launch_arguments={"x_pose": x_pose_arg, "y_pose": y_pose_arg}.items(),
+        launch_arguments={
+            'x_pose': x_pose_arg,
+            'y_pose': y_pose_arg
+        }.items()
     )
 
     robot_state_publisher_cmd = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
-            os.path.join(launch_file_dir, "robot_state_publisher.launch.py")
+            os.path.join(launch_file_dir, 'robot_state_publisher.launch.py')
         ),
-        launch_arguments={"use_sim_time": "true"}.items(),
+        launch_arguments={'use_sim_time': 'true'}.items()
     )
 
     ld = LaunchDescription()
@@ -61,6 +52,6 @@ def generate_launch_description():
 
     ld.add_action(set_env_vars_resources)
     ld.add_action(spawn_turtlebot_cmd)
-    ld.add_action(robot_state_publisher_cmd)
+    # ld.add_action(robot_state_publisher_cmd)
 
     return ld

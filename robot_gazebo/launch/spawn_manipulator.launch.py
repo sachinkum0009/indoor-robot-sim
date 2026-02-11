@@ -1,12 +1,6 @@
 from launch import LaunchDescription
-from launch.actions import (
-    DeclareLaunchArgument,
-    IncludeLaunchDescription,
-    OpaqueFunction,
-    RegisterEventHandler,
-)
+from launch.actions import DeclareLaunchArgument
 from launch.conditions import IfCondition, UnlessCondition
-from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch_ros.actions import Node
 from launch_ros.substitutions import FindPackageShare
 from launch.substitutions import (
@@ -14,7 +8,6 @@ from launch.substitutions import (
     FindExecutable,
     LaunchConfiguration,
     PathJoinSubstitution,
-    IfElseSubstitution,
 )
 
 
@@ -91,7 +84,7 @@ def generate_launch_description():
     )
     declare_initial_joint_controller = DeclareLaunchArgument(
         "initial_joint_controller",
-        default_value="scaled_joint_trajectory_controller",
+        default_value="joint_trajectory_controller",
         description="Robot controller to start.",
     )
     declare_description_file = DeclareLaunchArgument(

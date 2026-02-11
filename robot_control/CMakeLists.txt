@@ -7,10 +7,37 @@ endif()
 
 # find dependencies
 find_package(ament_cmake REQUIRED)
-find_package(ament_cmake_ros REQUIRED)
+find_package(ament_index_cpp REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(rclpy REQUIRED)
+find_package(std_msgs REQUIRED)
+find_package(std_srvs REQUIRED)
+find_package(moveit_ros_planning REQUIRED)
+find_package(moveit_ros_planning_interface REQUIRED)
+find_package(rai_interfaces REQUIRED)
 find_package(robot_gazebo REQUIRED)
+find_package(tf2_ros REQUIRED)
+
+set (REQUIRED_PACKAGES
+  rclcpp
+  std_msgs
+  std_srvs
+  moveit_ros_planning
+  moveit_ros_planning_interface
+  rai_interfaces 
+  tf2_ros
+)
+
+# add include directory for headers
+include_directories(${CMAKE_CURRENT_SOURCE_DIR}/include)
+
+add_executable(move_group_server_node src/move_group_server.cpp)
+ament_target_dependencies(move_group_server_node ${REQUIRED_PACKAGES})
+
+install(TARGETS
+  move_group_server_node
+  DESTINATION lib/${PROJECT_NAME}
+)
 
 add_library(robot_lib src/robot_lib.cpp)
 add_library(robot_control::robot_lib ALIAS robot_lib)
@@ -20,7 +47,7 @@ target_include_directories(robot_lib PUBLIC
   $<INSTALL_INTERFACE:include/${PROJECT_NAME}>)
 ament_target_dependencies(
   robot_lib
-  "rclcpp"
+  ${REQUIRED_PACKAGES}
 )
 
 # Causes the visibility macros to use dllexport rather than dllimport,
