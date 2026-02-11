@@ -63,6 +63,6 @@ def generate_launch_description():
     return LaunchDescription([
         declare_use_sim_time,
         gz_sim,
-        # spawn_mobile,
+        spawn_mobile,
         spawn_manipulator
     ])
