@@ -21,8 +21,10 @@ from launch.substitutions import (
 def generate_launch_description():
     move_to_server_node = Node(
         package="robot_control",
-        executable="move_to_server.py",
-        exec_name="move_to_server",
+        executable="move_group_server_node",
+        exec_name="move_group_server_node",
+        parameters=[{'use_sim_time': True}],
+        output='screen'
     )
 
     ld = LaunchDescription()

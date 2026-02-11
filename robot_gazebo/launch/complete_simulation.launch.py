@@ -1,4 +1,3 @@
-from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import IncludeLaunchDescription, TimerAction, DeclareLaunchArgument
 from launch.launch_description_sources import PythonLaunchDescriptionSource
@@ -63,6 +62,6 @@ def generate_launch_description():
     return LaunchDescription([
         declare_use_sim_time,
         gz_sim,
-        spawn_mobile,
+        # spawn_mobile,
         spawn_manipulator
     ])
